@@ -1,0 +1,13 @@
+[program:support-operations-queue]
+process_name=%(program_name)s_%(process_num)02d
+command=php /var/www/support-operations/artisan queue:work database --sleep=1 --tries=2 --timeout=120 --max-time=3600
+directory=/var/www/support-operations
+autostart=true
+autorestart=true
+stopasgroup=true
+killasgroup=true
+user=www-data
+numprocs=1
+redirect_stderr=true
+stdout_logfile=/var/log/supervisor/support-operations-queue.log
+stopwaitsecs=130

@@ -1,0 +1,11 @@
+[Unit]
+Description=Run the Support Operations scheduler every minute
+
+[Timer]
+OnCalendar=*-*-* *:*:00
+Persistent=true
+AccuracySec=1s
+
+[Install]
+WantedBy=timers.target
+
