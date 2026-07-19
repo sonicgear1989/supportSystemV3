@@ -69,9 +69,10 @@
             <table class="w-full table-fixed text-left">
                 <thead class="ops-table-head">
                     <tr>
-                        <th class="w-[17%] px-2 py-3">Case</th>
-                        <th class="w-[31%] px-2 py-3">Issue</th>
-                        <th class="w-[19%] px-2 py-3">Customer</th>
+                        <th class="w-[5%] px-2 py-3">No.</th>
+                        <th class="w-[16%] px-2 py-3">Case</th>
+                        <th class="w-[28%] px-2 py-3">Issue</th>
+                        <th class="w-[18%] px-2 py-3">Customer</th>
                         <th class="w-[14%] px-2 py-3">Owner</th>
                         <th class="w-[19%] px-2 py-3">Activity</th>
                     </tr>
@@ -88,6 +89,7 @@
                                 x-on:keydown.enter.self="window.opsNavigateRow($event, @js(route('cases.show', $caseItem)))"
                             @endunless
                         >
+                            <td class="ops-number px-2 py-4 text-sm font-semibold text-muted">{{ ($this->cases->firstItem() ?? 1) + $loop->index }}</td>
                             <td class="px-2 py-4">
                                 @if($caseItem->trashed())
                                     <span class="ops-number font-mono text-sm font-semibold text-muted">{{ \App\Support\UiText::recordNumber($caseItem->case_number) }}</span>
@@ -132,11 +134,14 @@
                     @endunless
                 >
                     <div class="flex items-start justify-between gap-4">
-                        @if($caseItem->trashed())
-                            <span class="ops-number font-mono text-sm font-semibold text-muted">{{ \App\Support\UiText::recordNumber($caseItem->case_number) }}</span>
-                        @else
-                            <a href="{{ route('cases.show', $caseItem) }}" wire:navigate class="ops-number font-mono text-sm font-semibold text-cobalt">{{ \App\Support\UiText::recordNumber($caseItem->case_number) }}</a>
-                        @endif
+                        <div class="flex min-w-0 items-center gap-3">
+                            <span class="ops-number text-xs font-semibold text-muted">No. {{ ($this->cases->firstItem() ?? 1) + $loop->index }}</span>
+                            @if($caseItem->trashed())
+                                <span class="ops-number truncate font-mono text-sm font-semibold text-muted">{{ \App\Support\UiText::recordNumber($caseItem->case_number) }}</span>
+                            @else
+                                <a href="{{ route('cases.show', $caseItem) }}" wire:navigate class="ops-number truncate font-mono text-sm font-semibold text-cobalt">{{ \App\Support\UiText::recordNumber($caseItem->case_number) }}</a>
+                            @endif
+                        </div>
                         <x-status :value="$caseItem->status" :label="$caseItem->status->label()" />
                     </div>
                     <p class="mt-2 line-clamp-2 text-sm font-semibold text-ink">{{ \App\Support\UiText::title((string) $caseItem->title) }}</p>

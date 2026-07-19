@@ -60,12 +60,13 @@
             <table class="w-full table-fixed text-left">
                 <thead class="ops-table-head">
                     <tr>
-                        <th class="w-[17%] px-2 py-3">Job</th>
-                        <th class="w-[21%] px-2 py-3">Customer</th>
+                        <th class="w-[5%] px-2 py-3">No.</th>
+                        <th class="w-[16%] px-2 py-3">Job</th>
+                        <th class="w-[20%] px-2 py-3">Customer</th>
                         <th class="w-[14%] px-2 py-3">Owner</th>
-                        <th class="w-[18%] px-2 py-3">Service</th>
+                        <th class="w-[17%] px-2 py-3">Service</th>
                         <th class="w-[10%] px-2 py-3 text-right">Billable</th>
-                        <th class="w-[20%] px-2 py-3">State</th>
+                        <th class="w-[18%] px-2 py-3">State</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -80,6 +81,7 @@
                                 x-on:keydown.enter.self="window.opsNavigateRow($event, @js(route('jobs.show', $job)))"
                             @endunless
                         >
+                            <td class="ops-number px-2 py-4 text-sm font-semibold text-muted">{{ ($this->jobs->firstItem() ?? 1) + $loop->index }}</td>
                             <td class="px-2 py-4">
                                 @if($job->trashed())
                                     <span class="ops-number font-mono text-sm font-semibold text-muted">{{ \App\Support\UiText::recordNumber($job->job_number) }}</span>
@@ -126,11 +128,14 @@
                     @endunless
                 >
                     <div class="flex items-start justify-between gap-4">
-                        @if($job->trashed())
-                            <span class="ops-number font-mono text-sm font-semibold text-muted">{{ \App\Support\UiText::recordNumber($job->job_number) }}</span>
-                        @else
-                            <a href="{{ route('jobs.show', $job) }}" wire:navigate class="ops-number font-mono text-sm font-semibold text-cobalt">{{ \App\Support\UiText::recordNumber($job->job_number) }}</a>
-                        @endif
+                        <div class="flex min-w-0 items-center gap-3">
+                            <span class="ops-number text-xs font-semibold text-muted">No. {{ ($this->jobs->firstItem() ?? 1) + $loop->index }}</span>
+                            @if($job->trashed())
+                                <span class="ops-number truncate font-mono text-sm font-semibold text-muted">{{ \App\Support\UiText::recordNumber($job->job_number) }}</span>
+                            @else
+                                <a href="{{ route('jobs.show', $job) }}" wire:navigate class="ops-number truncate font-mono text-sm font-semibold text-cobalt">{{ \App\Support\UiText::recordNumber($job->job_number) }}</a>
+                            @endif
+                        </div>
                         <x-status :value="$job->status" :label="$job->status->label()" />
                     </div>
                     <p class="mt-2 text-sm font-semibold text-ink">{{ \App\Support\UiText::title((string) $job->customer_name) }}</p>

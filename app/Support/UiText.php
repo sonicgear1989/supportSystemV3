@@ -15,8 +15,6 @@ final class UiText
 
     public static function recordNumber(string $value): string
     {
-        $value = trim($value);
-
-        return $value === '' || str_starts_with($value, '#') ? $value : '#'.$value;
+        return ltrim(trim($value), '#');
     }
 }
